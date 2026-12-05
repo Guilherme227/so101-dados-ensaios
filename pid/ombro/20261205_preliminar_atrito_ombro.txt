@@ -1,0 +1,9 @@
+sem                    sobressinal  19.2/ 20.5 %  subida  117/  92 ms  acomod nan/nan s  erro -0.42/+0.32°
+esforco 6/3            sobressinal  13.9/  8.0 %  subida  110/ 100 ms  acomod 1.72/0.35 s  erro -0.17/+0.09°
+esforco 8/3            sobressinal  12.1/  5.3 %  subida  108/ 105 ms  acomod 0.96/0.32 s  erro -0.18/+0.09°
+velocidade 7/20        sobressinal  32.5/ 31.1 %  subida  105/  75 ms  acomod 1.41/nan s  erro -0.15/+0.58°
+Estacionado: ombro -90°, cotovelo +86°, punho +60°.
+sem                    sobressinal  21.0/ 22.2 %  subida  127/  92 ms  acomod 1.86/nan s  erro -0.14/+0.44°
+esforco 10/3           sobressinal  10.3/  5.3 %  subida  110/ 101 ms  acomod 0.72/0.52 s  erro -0.16/+0.09°
+esforco 8/5            sobressinal  13.9/  5.3 %  subida  113/  90 ms  acomod nan/0.37 s  erro -0.25/+0.00°
+Estacionado: ombro -90°, cotovelo +86°, punho +60°.

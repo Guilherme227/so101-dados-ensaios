@@ -103,6 +103,8 @@ PID das Juntas: Projeto e Verificação.
 - `saturado` vale 1 quando o esforço bateu no limite de PWM. `limitado` vale 1
   quando o esforço foi zerado pela proteção de fim de curso. Nenhum dos dois
   ocorreu nas verificações usadas no texto.
+- `atrito_comp` (só na 3ª iteração do ombro) é o termo de compensação de
+  atrito somado ao esforço, em % do PWM. Ele já está incluído em `u`.
 
 **Colunas de `degraus.csv`.**
 
@@ -114,6 +116,12 @@ PID das Juntas: Projeto e Verificação.
 - `saturado_frac`: fração do degrau em saturação.
 - `periodo_max_ms` e `periodos_longos`: maior período de amostragem e número
   de períodos acima de 1,5 vez o nominal (5 ms).
+
+**Compensação de atrito.** Na 3ª iteração do ombro, o termo vale
+nível × tanh((P + D)/largura), com nível de 8 % e largura de 3 %. Os
+parâmetros estão em `parametros.compensacao_atrito` (identificação) e em
+`compensacao_atrito` (projeto). Na identificação com compensação, `friction`
+é o atrito residual, já descontado o termo de compensação.
 
 **Chaves de `identificacao.json`, em `resultado`.**
 
@@ -135,6 +143,14 @@ PID das Juntas: Projeto e Verificação.
   pré-alimentação da gravidade. `20261203_230607`/`230617` é a 2ª iteração: um
   PID com margem de fase de 70°, sem e com pré-alimentação, verificado junto com
   o PI com pré-alimentação da 1ª iteração, que serve de referência.
+  A 3ª iteração tem compensação de atrito. As sessões `20261205_170418`,
+  `170637` e `170845` identificam o ombro com a compensação ligada.
+  `20261205_171032`/`171038` é o par de projeto e verificação: um PID com
+  pré-alimentação e compensação, verificado junto com o PID com
+  pré-alimentação da 2ª iteração, que serve de referência.
+  `20261205_preliminar_atrito_ombro.txt` é o resumo do ensaio exploratório
+  que escolheu a forma e o nível da compensação, com 2 pares de degraus por
+  variante. Esse ensaio só guardou o resumo, sem as amostras.
 
 **Caminhos antigos dentro dos projetos.** Os campos `sessoes` e `referencia`
 dos `projeto.json` apontam para as pastas pelo caminho que elas tinham no
