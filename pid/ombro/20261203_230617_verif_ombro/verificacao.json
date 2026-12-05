@@ -1,0 +1,421 @@
+{
+ "metadados": {
+  "junta": "ombro",
+  "data": "2026-12-03 23:06:17",
+  "porta": "COM3",
+  "commit": "598fff8",
+  "sistema": "Windows-11-10.0.26300-SP0",
+  "taxa_hz": 200.0,
+  "filtro_derivada_s": 0.01,
+  "faixa_acomodacao": 0.05,
+  "piso_faixa_graus": 0.17578125,
+  "projeto": "../20261203_230607_projeto_ombro/projeto.json",
+  "projeto_sha256": "decabca6ca432742b3300af5a1ed7bda3f03c303c0ef68f3c9f21849c884064a",
+  "semente": 683590,
+  "blocos": 5,
+  "pares": 1,
+  "blocks": [
+   {
+    "bloco": 1,
+    "ordem": [
+     "PID + pré-alim.",
+     "PI + pré-alim. (ref.)",
+     "PID"
+    ],
+    "status": {
+     "1": {
+      "temperatura_c": 30,
+      "tensao_v": 5.1
+     },
+     "2": {
+      "temperatura_c": 33,
+      "tensao_v": 5.0
+     },
+     "3": {
+      "temperatura_c": 30,
+      "tensao_v": 5.1
+     },
+     "4": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "5": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "6": {
+      "temperatura_c": 29,
+      "tensao_v": 5.1
+     }
+    }
+   },
+   {
+    "bloco": 2,
+    "ordem": [
+     "PID",
+     "PID + pré-alim.",
+     "PI + pré-alim. (ref.)"
+    ],
+    "status": {
+     "1": {
+      "temperatura_c": 29,
+      "tensao_v": 5.2
+     },
+     "2": {
+      "temperatura_c": 33,
+      "tensao_v": 5.2
+     },
+     "3": {
+      "temperatura_c": 30,
+      "tensao_v": 5.2
+     },
+     "4": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "5": {
+      "temperatura_c": 28,
+      "tensao_v": 5.2
+     },
+     "6": {
+      "temperatura_c": 29,
+      "tensao_v": 5.2
+     }
+    }
+   },
+   {
+    "bloco": 3,
+    "ordem": [
+     "PI + pré-alim. (ref.)",
+     "PID + pré-alim.",
+     "PID"
+    ],
+    "status": {
+     "1": {
+      "temperatura_c": 29,
+      "tensao_v": 5.2
+     },
+     "2": {
+      "temperatura_c": 33,
+      "tensao_v": 5.2
+     },
+     "3": {
+      "temperatura_c": 30,
+      "tensao_v": 5.2
+     },
+     "4": {
+      "temperatura_c": 28,
+      "tensao_v": 5.2
+     },
+     "5": {
+      "temperatura_c": 28,
+      "tensao_v": 5.0
+     },
+     "6": {
+      "temperatura_c": 29,
+      "tensao_v": 5.2
+     }
+    }
+   },
+   {
+    "bloco": 4,
+    "ordem": [
+     "PID",
+     "PID + pré-alim.",
+     "PI + pré-alim. (ref.)"
+    ],
+    "status": {
+     "1": {
+      "temperatura_c": 29,
+      "tensao_v": 5.2
+     },
+     "2": {
+      "temperatura_c": 33,
+      "tensao_v": 5.2
+     },
+     "3": {
+      "temperatura_c": 30,
+      "tensao_v": 5.2
+     },
+     "4": {
+      "temperatura_c": 28,
+      "tensao_v": 5.2
+     },
+     "5": {
+      "temperatura_c": 28,
+      "tensao_v": 5.2
+     },
+     "6": {
+      "temperatura_c": 29,
+      "tensao_v": 5.2
+     }
+    }
+   },
+   {
+    "bloco": 5,
+    "ordem": [
+     "PI + pré-alim. (ref.)",
+     "PID + pré-alim.",
+     "PID"
+    ],
+    "status": {
+     "1": {
+      "temperatura_c": 29,
+      "tensao_v": 5.2
+     },
+     "2": {
+      "temperatura_c": 33,
+      "tensao_v": 5.2
+     },
+     "3": {
+      "temperatura_c": 30,
+      "tensao_v": 5.2
+     },
+     "4": {
+      "temperatura_c": 28,
+      "tensao_v": 5.2
+     },
+     "5": {
+      "temperatura_c": 28,
+      "tensao_v": 5.2
+     },
+     "6": {
+      "temperatura_c": 29,
+      "tensao_v": 5.2
+     }
+    }
+   }
+  ],
+  "pose": {
+   "1": -1.0546875,
+   "2": -35.15625,
+   "3": -80.33203125,
+   "4": 0.263671875,
+   "5": -6.50390625,
+   "6": -6.328125
+  },
+  "registradores": {
+   "eprom_00_27": "03 0a 00 09 03 02 00 00 01 1d 03 9f 0c 46 50 28 e8 03 0c 2c 2f 10 20 00 10 00 01 01 f4 01 01 34 08 00 14 c8 50 0a c8 c8"
+  },
+  "status_fim": {
+   "1": {
+    "temperatura_c": 29,
+    "tensao_v": 5.2
+   },
+   "2": {
+    "temperatura_c": 33,
+    "tensao_v": 5.1
+   },
+   "3": {
+    "temperatura_c": 30,
+    "tensao_v": 5.1
+   },
+   "4": {
+    "temperatura_c": 28,
+    "tensao_v": 5.2
+   },
+   "5": {
+    "temperatura_c": 28,
+    "tensao_v": 5.2
+   },
+   "6": {
+    "temperatura_c": 29,
+    "tensao_v": 5.1
+   }
+  }
+ },
+ "resumo": {
+  "PID | ida": {
+   "n": 5,
+   "n_validos": 4,
+   "n_acomodaram": 0,
+   "sobressinal_pct": [
+    19.655119427098104,
+    6.394612347994004
+   ],
+   "subida_s": [
+    0.10863522500039835,
+    0.008487580054941433
+   ],
+   "acomodacao_s": [
+    NaN,
+    NaN
+   ],
+   "erro_graus": [
+    -0.3798461498569683,
+    0.06925164054827963
+   ],
+   "integral_final_pct": [
+    6.930361664013869,
+    1.5784542457516857
+   ],
+   "previsto": {
+    "sentido": "ida",
+    "sobressinal_pct": 0.0,
+    "subida_s": 0.8150000000000004,
+    "acomodacao_s": 1.3550000000000004,
+    "erro_graus": 0.10574955326803259
+   }
+  },
+  "PID | volta": {
+   "n": 5,
+   "n_validos": 5,
+   "n_acomodaram": 2,
+   "sobressinal_pct": [
+    24.909615940213733,
+    3.3286874458715237
+   ],
+   "subida_s": [
+    0.0860017400002107,
+    0.006638751283958577
+   ],
+   "acomodacao_s": [
+    1.7979050499998266,
+    0.0035602119334390194
+   ],
+   "erro_graus": [
+    0.3287109375,
+    0.3546716157154413
+   ],
+   "integral_final_pct": [
+    21.048422119941367,
+    1.7475936193234183
+   ],
+   "previsto": {
+    "sentido": "volta",
+    "sobressinal_pct": 0.0,
+    "subida_s": 0.8400000000000007,
+    "acomodacao_s": 1.4100000000000001,
+    "erro_graus": -0.087890625
+   }
+  },
+  "PID + pré-alim. | ida": {
+   "n": 5,
+   "n_validos": 5,
+   "n_acomodaram": 0,
+   "sobressinal_pct": [
+    17.075194919004538,
+    8.477190143459257
+   ],
+   "subida_s": [
+    0.11396561999863479,
+    0.009639478430320023
+   ],
+   "acomodacao_s": [
+    NaN,
+    NaN
+   ],
+   "erro_graus": [
+    -0.38819575923196936,
+    0.03838617387056991
+   ],
+   "integral_final_pct": [
+    -3.815248815711885,
+    1.874189098690786
+   ],
+   "previsto": {
+    "sentido": "ida",
+    "sobressinal_pct": 0.0,
+    "subida_s": 0.8100000000000005,
+    "acomodacao_s": 1.3550000000000004,
+    "erro_graus": 0.10574955326803259
+   }
+  },
+  "PID + pré-alim. | volta": {
+   "n": 5,
+   "n_validos": 5,
+   "n_acomodaram": 1,
+   "sobressinal_pct": [
+    20.28354440845975,
+    4.63973794714616
+   ],
+   "subida_s": [
+    0.09043847999928403,
+    0.01011373712196276
+   ],
+   "acomodacao_s": [
+    1.9253127000010863,
+    NaN
+   ],
+   "erro_graus": [
+    0.45,
+    0.18651148573046972
+   ],
+   "integral_final_pct": [
+    5.400618227286847,
+    3.2049432270713285
+   ],
+   "previsto": {
+    "sentido": "volta",
+    "sobressinal_pct": 0.0,
+    "subida_s": 0.835,
+    "acomodacao_s": 1.4100000000000001,
+    "erro_graus": -0.087890625
+   }
+  },
+  "PI + pré-alim. (ref.) | ida": {
+   "n": 5,
+   "n_validos": 5,
+   "n_acomodaram": 3,
+   "sobressinal_pct": [
+    39.13799760890813,
+    16.662447443697587
+   ],
+   "subida_s": [
+    0.11123204000032275,
+    0.01380619089077845
+   ],
+   "acomodacao_s": [
+    1.018451766665142,
+    0.14684470573855724
+   ],
+   "erro_graus": [
+    0.1382690845180349,
+    0.14023306588329326
+   ],
+   "integral_final_pct": [
+    -4.383752831333582,
+    1.5264584007643218
+   ],
+   "previsto": {
+    "sentido": "ida",
+    "sobressinal_pct": 0.0,
+    "subida_s": 0.5100000000000007,
+    "acomodacao_s": 0.8399999999999999,
+    "erro_graus": 0.017858928268032592
+   }
+  },
+  "PI + pré-alim. (ref.) | volta": {
+   "n": 5,
+   "n_validos": 5,
+   "n_acomodaram": 1,
+   "sobressinal_pct": [
+    44.83730869238472,
+    5.541468425538382
+   ],
+   "subida_s": [
+    0.07791746000002604,
+    0.005723963129156439
+   ],
+   "acomodacao_s": [
+    1.440196499999729,
+    NaN
+   ],
+   "erro_graus": [
+    0.024609375,
+    0.3706755198741017
+   ],
+   "integral_final_pct": [
+    8.644452275112585,
+    3.494415044504315
+   ],
+   "previsto": {
+    "sentido": "volta",
+    "sobressinal_pct": 0.0,
+    "subida_s": 0.5300000000000002,
+    "acomodacao_s": 0.875,
+    "erro_graus": 0.0
+   }
+  }
+ }
+}

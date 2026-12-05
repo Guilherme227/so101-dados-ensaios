@@ -1,0 +1,352 @@
+{
+ "metadados": {
+  "junta": "ombro",
+  "data": "2026-12-03 23:00:14",
+  "porta": "COM3",
+  "commit": "5925e74",
+  "sistema": "Windows-11-10.0.26300-SP0",
+  "taxa_hz": 200.0,
+  "filtro_derivada_s": 0.01,
+  "faixa_acomodacao": 0.05,
+  "piso_faixa_graus": 0.17578125,
+  "projeto": "../20261203_230006_projeto_ombro/projeto.json",
+  "projeto_sha256": "ce933df27278560e97d0799082fdf3b893f3ef6b1007ef6c396d4cffb47159db",
+  "semente": 763672,
+  "blocos": 5,
+  "pares": 1,
+  "blocks": [
+   {
+    "bloco": 1,
+    "ordem": [
+     "PI",
+     "PI + pré-alim."
+    ],
+    "status": {
+     "1": {
+      "temperatura_c": 29,
+      "tensao_v": 5.1
+     },
+     "2": {
+      "temperatura_c": 34,
+      "tensao_v": 5.1
+     },
+     "3": {
+      "temperatura_c": 30,
+      "tensao_v": 5.1
+     },
+     "4": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "5": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "6": {
+      "temperatura_c": 29,
+      "tensao_v": 5.1
+     }
+    }
+   },
+   {
+    "bloco": 2,
+    "ordem": [
+     "PI",
+     "PI + pré-alim."
+    ],
+    "status": {
+     "1": {
+      "temperatura_c": 29,
+      "tensao_v": 5.2
+     },
+     "2": {
+      "temperatura_c": 34,
+      "tensao_v": 5.2
+     },
+     "3": {
+      "temperatura_c": 30,
+      "tensao_v": 5.1
+     },
+     "4": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "5": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "6": {
+      "temperatura_c": 29,
+      "tensao_v": 5.2
+     }
+    }
+   },
+   {
+    "bloco": 3,
+    "ordem": [
+     "PI + pré-alim.",
+     "PI"
+    ],
+    "status": {
+     "1": {
+      "temperatura_c": 29,
+      "tensao_v": 5.2
+     },
+     "2": {
+      "temperatura_c": 34,
+      "tensao_v": 5.2
+     },
+     "3": {
+      "temperatura_c": 30,
+      "tensao_v": 5.1
+     },
+     "4": {
+      "temperatura_c": 28,
+      "tensao_v": 5.2
+     },
+     "5": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "6": {
+      "temperatura_c": 29,
+      "tensao_v": 5.1
+     }
+    }
+   },
+   {
+    "bloco": 4,
+    "ordem": [
+     "PI",
+     "PI + pré-alim."
+    ],
+    "status": {
+     "1": {
+      "temperatura_c": 29,
+      "tensao_v": 5.2
+     },
+     "2": {
+      "temperatura_c": 34,
+      "tensao_v": 5.2
+     },
+     "3": {
+      "temperatura_c": 30,
+      "tensao_v": 5.2
+     },
+     "4": {
+      "temperatura_c": 28,
+      "tensao_v": 5.2
+     },
+     "5": {
+      "temperatura_c": 28,
+      "tensao_v": 5.2
+     },
+     "6": {
+      "temperatura_c": 29,
+      "tensao_v": 5.2
+     }
+    }
+   },
+   {
+    "bloco": 5,
+    "ordem": [
+     "PI",
+     "PI + pré-alim."
+    ],
+    "status": {
+     "1": {
+      "temperatura_c": 29,
+      "tensao_v": 5.2
+     },
+     "2": {
+      "temperatura_c": 34,
+      "tensao_v": 5.2
+     },
+     "3": {
+      "temperatura_c": 30,
+      "tensao_v": 5.2
+     },
+     "4": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "5": {
+      "temperatura_c": 28,
+      "tensao_v": 5.2
+     },
+     "6": {
+      "temperatura_c": 29,
+      "tensao_v": 5.2
+     }
+    }
+   }
+  ],
+  "pose": {
+   "1": -0.87890625,
+   "2": -34.98046875,
+   "3": -80.33203125,
+   "4": 0.087890625,
+   "5": -6.416015625,
+   "6": -6.328125
+  },
+  "registradores": {
+   "eprom_00_27": "03 0a 00 09 03 02 00 00 01 1d 03 9f 0c 46 50 28 e8 03 0c 2c 2f 10 20 00 10 00 01 01 f4 01 01 34 08 00 14 c8 50 0a c8 c8"
+  },
+  "status_fim": {
+   "1": {
+    "temperatura_c": 29,
+    "tensao_v": 5.2
+   },
+   "2": {
+    "temperatura_c": 34,
+    "tensao_v": 5.2
+   },
+   "3": {
+    "temperatura_c": 30,
+    "tensao_v": 5.2
+   },
+   "4": {
+    "temperatura_c": 28,
+    "tensao_v": 5.1
+   },
+   "5": {
+    "temperatura_c": 28,
+    "tensao_v": 5.2
+   },
+   "6": {
+    "temperatura_c": 29,
+    "tensao_v": 5.1
+   }
+  }
+ },
+ "resumo": {
+  "PI | ida": {
+   "n": 5,
+   "n_validos": 2,
+   "n_acomodaram": 2,
+   "sobressinal_pct": [
+    58.935546875,
+    5.179004745018658
+   ],
+   "subida_s": [
+    0.1073492499999702,
+    0.0033014108513742656
+   ],
+   "acomodacao_s": [
+    1.135160050000195,
+    0.049571933030509795
+   ],
+   "erro_graus": [
+    -0.1479492187500071,
+    0.00621480569402239
+   ],
+   "integral_final_pct": [
+    4.412766682555241,
+    0.8328051982341355
+   ],
+   "previsto": {
+    "sentido": "ida",
+    "sobressinal_pct": 0.0,
+    "subida_s": 0.20999999999999996,
+    "acomodacao_s": 0.6900000000000004,
+    "erro_graus": 0.0234375
+   }
+  },
+  "PI | volta": {
+   "n": 5,
+   "n_validos": 5,
+   "n_acomodaram": 0,
+   "sobressinal_pct": [
+    53.61328125,
+    4.220173913346074
+   ],
+   "subida_s": [
+    0.08004447999992408,
+    0.007886134830997947
+   ],
+   "acomodacao_s": [
+    NaN,
+    NaN
+   ],
+   "erro_graus": [
+    -0.319921875,
+    0.48747020043480677
+   ],
+   "integral_final_pct": [
+    20.823565444677115,
+    1.8370060702932685
+   ],
+   "previsto": {
+    "sentido": "volta",
+    "sobressinal_pct": 0.0,
+    "subida_s": 0.21500000000000075,
+    "acomodacao_s": 0.7000000000000002,
+    "erro_graus": 0.0
+   }
+  },
+  "PI + pré-alim. | ida": {
+   "n": 5,
+   "n_validos": 5,
+   "n_acomodaram": 5,
+   "sobressinal_pct": [
+    31.25,
+    14.888174938209271
+   ],
+   "subida_s": [
+    0.11895131999917793,
+    0.009692917513775818
+   ],
+   "acomodacao_s": [
+    1.1993545199991786,
+    0.4428647880931382
+   ],
+   "erro_graus": [
+    0.09638671874999857,
+    0.1616327471724
+   ],
+   "integral_final_pct": [
+    -5.409913235908842,
+    1.9617542708138498
+   ],
+   "previsto": {
+    "sentido": "ida",
+    "sobressinal_pct": 25.9765625,
+    "subida_s": 0.08999999999999986,
+    "acomodacao_s": 1.5099999999999998,
+    "erro_graus": -0.064453125
+   }
+  },
+  "PI + pré-alim. | volta": {
+   "n": 5,
+   "n_validos": 5,
+   "n_acomodaram": 1,
+   "sobressinal_pct": [
+    45.703125,
+    5.220272367540662
+   ],
+   "subida_s": [
+    0.07811675999982981,
+    0.002817377378489711
+   ],
+   "acomodacao_s": [
+    1.1704900000004272,
+    NaN
+   ],
+   "erro_graus": [
+    0.20302734375,
+    0.45245962289472486
+   ],
+   "integral_final_pct": [
+    8.263493110480558,
+    2.350633116851225
+   ],
+   "previsto": {
+    "sentido": "volta",
+    "sobressinal_pct": 26.3671875,
+    "subida_s": 0.09500000000000064,
+    "acomodacao_s": 1.4850000000000003,
+    "erro_graus": 0.087890625
+   }
+  }
+ }
+}

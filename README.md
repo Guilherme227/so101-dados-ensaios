@@ -1,0 +1,186 @@
+# Dados dos ensaios: braço robótico SO-101
+
+Dados dos ensaios no braço real usados no Trabalho de Conclusão de Curso
+*Braço robótico SO-101 de baixo custo como plataforma didática: modelagem
+cinemática e controle das juntas*. O trabalho foi feito no curso de Engenharia de
+Controle e Automação do Ifes, campus Serra, em 2026. O repositório traz só os
+ensaios que compõem as tabelas e figuras do Capítulo 4 do texto. Ensaios
+preliminares e sessões descartadas ficaram de fora.
+
+A maior parte dos arquivos são séries medidas, amostra a amostra. Alguns são
+resumos derivados e vêm indicados como tal nas tabelas abaixo.
+
+Licença: [CC BY-NC 4.0](LICENSE). O uso é livre, com citação do trabalho e
+sem fins comerciais.
+
+## Convenções
+
+- **Ângulos** em graus. O zero de cada junta é a pose de referência "L" do
+  braço. Juntas: q1 base, q2 ombro, q3 cotovelo, q4 flexão do punho, q5
+  rotação do punho.
+- **Posições** em mm, no referencial da base. Sufixos:
+  - `_cmd` ou `_alvo`: valor comandado ou desejado;
+  - `_ik`: ângulo dado pela cinemática inversa;
+  - `_med`: ângulo medido pelo encoder;
+  - `_enc`: ponta calculada pela cinemática direta a partir dos ângulos medidos;
+  - `_regua`: medição externa da ponta. Essas colunas estão vazias (`nan`)
+    porque essa medição fica para a próxima etapa do trabalho.
+
+  A tabela de Denavit–Hartenberg e as equações da cinemática estão no
+  Capítulo 3 do texto.
+- **Encoder:** 4096 passos por volta, ou seja, 1 passo = 0,088°.
+- **Esforço** (`u`, `pwm`) em % do PWM máximo do servo.
+- **Tempo:** `t` em s e `dt` em ms. A origem de `t` varia de arquivo para
+  arquivo (ver cada seção), e só as diferenças importam.
+- **Formato:** CSV com vírgula entre colunas e ponto decimal, em UTF-8.
+  `nan` indica valor ausente ou não definido.
+- **Nomes de pasta:** na campanha de PID, guardam a data e a hora do ensaio
+  (AAAAMMDD_HHMMSS).
+- **Nomes de pose:** compacto/compacta e esticado/esticada são as mesmas duas
+  poses. A grafia muda de um arquivo para outro.
+
+## `cinematica/`: servos em modo posição, com o PID interno de cada servo
+
+Ganhos internos dos servos, em unidades do servo:
+
+| Juntas | P / I / D | Observação |
+|---|---|---|
+| q2 a q4 (ombro, cotovelo e flexão do punho) | 32 / 4 / 32 | ganhos adotados |
+| q1 (base) | 32 / 0 / 32 | sem integral, porque a base não sustenta peso |
+| q5 (rotação do punho) | 16 / 0 / 32 | ganhos originais do servo |
+
+Os ganhos do arquivo `oito/ganhos_P*_I*_D*.csv` valem para as juntas q1 a q4, e
+a base fica sempre sem integral. A rotação do punho mantém os ganhos
+originais.
+
+| Arquivo | Ensaio | Seção do texto (Cap. 4) |
+|---|---|---|
+| `direta/rodada_1.csv` a `rodada_5.csv` | 6 poses comandadas por ângulo. Cada linha é a média de 10 leituras dos encoders (resumo). | Cinemática Direta |
+| `cubo/rodada_1_vertices.csv` a `rodada_5_vertices.csv` | 8 vértices de um cubo de 100 mm: ângulos da cinemática inversa e ponta alcançada. Cada linha é a média de 10 leituras (resumo). | Cinemática Inversa: Vértices de um Cubo de 10 cm |
+| `cubo/rodada_1_arestas.csv` a `rodada_5_arestas.csv` | Ponta ao longo de 7 das 12 arestas (o percurso que liga os 8 vértices), a 30 mm/s. `t` recomeça em cada aresta. | idem |
+| `oito/periodos_12_8_5s.csv` | Trajetória em 8 no plano x = 200 mm, com duas voltas para cada período (12, 8 e 5 s). `t` recomeça em cada período. | Análise de Movimento: Trajetória em Forma de 8 |
+| `oito/ganhos_P*_I*_D*.csv` | Mesma curva, com T = 8 s e uma volta por combinação de ganhos, todas na mesma sessão. | idem (tabela de ganhos) |
+
+Os erros relatados no texto são a distância entre `_alvo`/`_cmd` e `_enc`. No 8
+há dois erros. O erro de seguimento compara cada amostra com o ponto desejado
+no mesmo instante. O erro de contorno usa a distância até o ponto mais próximo
+da curva desejada, amostrada em 4000 pontos.
+
+## `interacao/`: PID no computador, com o servo em modo PWM
+
+| Arquivo | Ensaio | Seção do texto (Cap. 4) |
+|---|---|---|
+| `gravidade_ombro.csv` | Ombro em −30°, cotovelo em 8 ângulos. Em cada ângulo, o ombro segue uma onda triangular de ±4°. Uma linha por ângulo (resumo): PWM médio subindo e descendo, carga = (subindo + descendo)/2, atrito = (subindo − descendo)/2 e torque da gravidade previsto pelo modelo dinâmico (`g_modelo_Nm`). | Acoplamento Gravitacional: Ombro × Cotovelo |
+| `inercia_base.csv` | Base nas poses compacta e esticada, controlador P com Kp = 7,87 %/°: degraus de 7° e varredura de ±5° de 0,5 a 4 Hz. `trecho` = `degrau` ou `varredura`. `t` vem do relógio do computador. | Acoplamento Inercial: Base × Pose do Braço |
+| `inercia_base.json` | Resumo do ensaio acima. Em `sobressinal_pct`, o par é média e desvio-padrão populacional (o texto usa o desvio amostral). `theta_ms` = τ + L. `J_modelo_gm2` é a inércia vista pela base no modelo, e `rotor_modelo_gm2` é a parcela do rotor refletido no modelo. | idem |
+| `pulsos_base_sessao_*.csv` | Base em malha aberta: pulsos de ±15 % de PWM por 0,3 s, nas duas poses. `posicao_passos` é a posição em passos do encoder. `trecho` = `pulso` (PWM aplicado) ou `solto` (PWM zerado); no trecho `solto`, a coluna `pwm` só repete a amplitude do pulso. | idem |
+| `pulsos_base_sessao_*.json` | Ajuste por pulso. `L` e `tau` em s, `v` = velocidade de regime em °/s, `rms` = resíduo do ajuste, `first_move` = instante do primeiro passo do encoder em s, `write_ms` e `read_dt` = tempos de escrita e de leitura no barramento. | idem |
+
+Os pulsos foram repetidos em duas sessões, cada uma com dois arranjos e 8
+pulsos por pose:
+
+- **alternados:** sentido trocado a cada pulso;
+- **mesmo sentido:** 4 pulsos a +15 % seguidos de 4 a −15 %.
+
+## `pid/`: campanha de PID (identificar, projetar e registrar, verificar)
+
+Seções do texto (Cap. 4): Identificação das Plantas da Base e do Ombro; Controle
+PID das Juntas: Projeto e Verificação.
+
+| Pasta | Conteúdo |
+|---|---|
+| `*_id_base`, `*_id_ombro` (3 de cada) | Identificação. `amostras.csv`: amostras a 200 Hz, com `trecho` = `atrito` (PI seguindo rampas, para atrito e carga) ou `varredura` (P em senoides de ±5°). Nas verificações, `trecho` = `espera` (parado antes do degrau) ou `degrau`. `pulsos.csv` (só na base): pulsos em malha aberta, com o deslocamento em passos do encoder. `identificacao.json`: parâmetros ajustados (resumo). |
+| `*_projeto_*` | Modelo médio das 3 sessões, ganhos projetados pela margem de fase e resposta prevista, registrados antes da verificação. |
+| `*_verif_*` | Degraus de verificação em blocos, com a ordem dos controladores sorteada. `amostras.csv` traz as amostras a 200 Hz e `degraus.csv` as métricas de cada degrau (resumo). |
+
+**Colunas de `amostras.csv`.**
+
+- `controlador`, `bloco` e `degrau` identificam o trecho.
+- `referencia` e `medido` estão em graus.
+- `u` é o esforço total. `p`, `i`, `d` e `ff` são as parcelas proporcional,
+  integral, derivativa e de pré-alimentação, todas em % do PWM. `ff` vazio
+  indica controlador sem pré-alimentação.
+- `saturado` vale 1 quando o esforço bateu no limite de PWM. `limitado` vale 1
+  quando o esforço foi zerado pela proteção de fim de curso. Nenhum dos dois
+  ocorreu nas verificações usadas no texto.
+
+**Colunas de `degraus.csv`.**
+
+- `sentido`: ida ou volta. `de` e `para`: ângulos inicial e final, em graus.
+- `sobressinal_pct`: sobressinal em %. `subida_s` e `acomodacao_s`: tempos em
+  s. `acomodacao_s` = `nan` indica que o degrau não acomodou na faixa.
+- `erro_graus`: erro final. `integral_final_pct`: parcela integral no fim do
+  degrau.
+- `saturado_frac`: fração do degrau em saturação.
+- `periodo_max_ms` e `periodos_longos`: maior período de amostragem e número
+  de períodos acima de 1,5 vez o nominal (5 ms).
+
+**Chaves de `identificacao.json`, em `resultado`.**
+
+- `friction`: atrito, em % do PWM.
+- `load`: carga, em % do PWM.
+- `K`: ganho, em (°/s)/%.
+- `tau` e `delay`: constante de tempo e atraso, em s.
+- `pulsos`: ajuste por pulso, com as mesmas chaves dos `.json` de pulsos acima.
+- `bode`: uma linha por frequência, com frequência (Hz), razão de amplitude,
+  fase (°) e resíduo do ajuste.
+
+**Pares projeto e verificação.**
+
+- **Base:** o resultado do texto é o par `20261205_111330_projeto_base` e
+  `20261205_111405_verif_base`. O par de 03/12 é a primeira verificação, que o
+  texto cita como resultado equivalente. Os dois projetos usam as mesmas três
+  sessões de identificação e os mesmos ganhos.
+- **Ombro:** `20261203_230006`/`230014` é a 1ª iteração, com PI sem e com
+  pré-alimentação da gravidade. `20261203_230607`/`230617` é a 2ª iteração: um
+  PID com margem de fase de 70°, sem e com pré-alimentação, verificado junto com
+  o PI com pré-alimentação da 1ª iteração, que serve de referência.
+
+**Caminhos antigos dentro dos projetos.** Os campos `sessoes` e `referencia`
+dos `projeto.json` apontam para as pastas pelo caminho que elas tinham no
+computador do ensaio (`ensaios_pid/campanha/...`, às vezes com `\`). Aqui
+essas pastas estão em `pid/<junta>/`, com os mesmos nomes. Esses campos não
+foram corrigidos porque fazem parte do conteúdo assinado (ver abaixo).
+
+**Valores `NaN` nos projetos.** Os dois `projeto.json` da base contêm o literal
+`NaN`, que não é JSON padrão. Leitores estritos precisam aceitá-lo como valor
+não numérico.
+
+**Versão do software.** `commit` (e `+modificado`, quando havia alterações
+locais) identifica a versão do programa de ensaio.
+
+## Como conferir que a verificação usou o projeto registrado
+
+Cada `projeto.json` traz a data do registro (`congelado_em`) e uma assinatura
+SHA-256 do próprio conteúdo (`sha256`). O `verificacao.json` correspondente
+repete essa assinatura em `metadados.projeto_sha256` e traz a data do ensaio em
+`metadados.data`.
+
+**Conferência simples:** compare o campo `sha256` do projeto com o campo
+`projeto_sha256` da verificação e veja se `congelado_em` é anterior a
+`metadados.data`. As datas são as que o programa gravou.
+
+**Conferência completa:** recalcule a assinatura.
+
+1. Retire a chave `sha256` do objeto raiz.
+2. Serialize o restante em JSON:
+   - numa única linha, sem indentação;
+   - com as chaves de todos os objetos em ordem alfabética;
+   - com os separadores `, ` e `: ` (com espaço);
+   - com os caracteres não ASCII escritos diretamente, sem escapes `\u`;
+   - com cada número real na forma mais curta que preserva o valor, mantendo o
+     `.0` dos inteiros guardados como reais (por exemplo, `80.0`);
+   - com `NaN` escrito como `NaN`.
+3. Calcule o SHA-256 dos bytes em UTF-8.
+
+O resultado deve ser igual ao campo `sha256`.
+
+O arquivo `SHA256SUMS` lista o hash de todos os arquivos do repositório,
+exceto o próprio `SHA256SUMS`.
+
+## Como citar
+
+OLIVEIRA, Guilherme Lopes de. **Braço robótico SO-101 de baixo custo como
+plataforma didática: modelagem cinemática e controle das juntas**. 2026.
+Trabalho de Conclusão de Curso (Engenharia de Controle e Automação) – Instituto
+Federal do Espírito Santo, Serra, 2026.
