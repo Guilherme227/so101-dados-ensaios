@@ -101,7 +101,9 @@ PID das Juntas: Projeto e Verificação.
   integral, derivativa e de pré-alimentação, todas em % do PWM. `ff` vazio
   indica controlador sem pré-alimentação.
 - `saturado` vale 1 quando o esforço bateu no limite de PWM. `limitado` vale 1
-  quando o esforço foi zerado pela proteção de fim de curso. Nenhum dos dois
+  quando o esforço foi zerado pela proteção de fim de curso. A saturação ocorreu
+  só em degraus de ida sem pré-alimentação na 1ª e na 2ª iteração do ombro
+  (três do PI e um do PID), que o texto exclui das tabelas. A limitação não
   ocorreu nas verificações usadas no texto.
 - `atrito_comp` (só na 3ª iteração do ombro) é o termo de compensação de
   atrito somado ao esforço, em % do PWM. Ele já está incluído em `u`.
