@@ -1,7 +1,0 @@
-{
- "kp": 7.87, "umax": 100, "degrau_graus": 7, "degraus_por_pose": 6,
- "varredura": "±5°, 6 frequências de 0,5 a 4 Hz",
- "pwm_max_medido_pct": {"compacto": 57, "esticado": 63},
- "compacto": {"J_modelo_gm2": 30.3, "rotor_modelo_gm2": 28, "sobressinal_pct": [9.0, 0.2], "pico_dB": 0.34, "K": 2.20, "tau_ms": 21, "L_ms": 13, "theta_ms": 34},
- "esticado": {"J_modelo_gm2": 53.8, "rotor_modelo_gm2": 28, "sobressinal_pct": [11.3, 1.5], "pico_dB": 1.94, "K": 1.87, "tau_ms": 84, "L_ms": 0, "theta_ms": 84}
-}

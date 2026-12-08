@@ -1,0 +1,233 @@
+{
+ "junta": "ombro",
+ "congelado_em": "2026-12-07 20:09:27",
+ "commit": "7f23e3b",
+ "sessoes": [
+  "ensaios_pid/campanha/20261207_200049_id_ombro\\identificacao.json",
+  "ensaios_pid/campanha/20261207_200417_id_ombro\\identificacao.json",
+  "ensaios_pid/campanha/20261207_200622_id_ombro\\identificacao.json"
+ ],
+ "estrategia_modelo": "L fixado em 20.9 ms; K e τ pela varredura",
+ "modelo": {
+  "K": {
+   "media": 1.257145331351023,
+   "desvio": 0.01573724103362351
+  },
+  "tau": {
+   "media": 0.030582869263692698,
+   "desvio": 0.0008745130293968001
+  },
+  "delay": {
+   "media": 0.0209,
+   "desvio": 0.0
+  },
+  "rms": {
+   "media": 0.1653857188460156,
+   "desvio": 0.002370703147159726
+  },
+  "tau_mais_L": {
+   "media": 0.0514828692636927,
+   "desvio": 0.0008745130293967969
+  },
+  "friction": {
+   "media": 10.127703853066695,
+   "desvio": 0.2867215834018373
+  },
+  "load": {
+   "media": 0.948010886033793,
+   "desvio": 0.1729017224367506
+  }
+ },
+ "modelo_ajuste_livre": {
+  "K": {
+   "media": 1.3698073319042752,
+   "desvio": 0.025822298160939304
+  },
+  "tau": {
+   "media": 0.04420889361582411,
+   "desvio": 0.0016371858931443343
+  },
+  "delay": {
+   "media": 0.00878819346672683,
+   "desvio": 0.0011194014302782886
+  }
+ },
+ "amplitude_graus": 5.196092282009124,
+ "umax": 80.0,
+ "hold_s": 2.0,
+ "controladores": [
+  {
+   "nome": "PID",
+   "kp": 9.711966598258352,
+   "ki": 12.079715569617006,
+   "kd": 0.31344846722807296,
+   "wc_rad_s": 12.437970669898373,
+   "mf_graus": 69.99999999999999,
+   "pre_alimentacao": false,
+   "compensacao_atrito": null,
+   "referencia": false,
+   "previsto": [
+    {
+     "sentido": "ida",
+     "sobressinal_pct": 0.0,
+     "subida_s": 0.7949999999999999,
+     "acomodacao_s": 1.3500000000000005,
+     "erro_graus": 0.09843603200912376
+    },
+    {
+     "sentido": "volta",
+     "sobressinal_pct": 0.0,
+     "subida_s": 0.8050000000000006,
+     "acomodacao_s": 1.38,
+     "erro_graus": -0.087890625
+    }
+   ],
+   "previsto_ajuste_livre": [
+    {
+     "sentido": "ida",
+     "sobressinal_pct": 0.0,
+     "acomodacao_s": 1.38
+    },
+    {
+     "sentido": "volta",
+     "sobressinal_pct": 0.0,
+     "acomodacao_s": 1.415
+    }
+   ],
+   "previsto_linear": [
+    {
+     "sentido": "ida",
+     "sobressinal_pct": 9.945903862797655,
+     "subida_s": 0.125,
+     "acomodacao_s": 0.915,
+     "erro_graus": -0.07734521799087624
+    },
+    {
+     "sentido": "volta",
+     "sobressinal_pct": 10.148852664258246,
+     "subida_s": 0.1200000000000001,
+     "acomodacao_s": 1.1150000000000002,
+     "erro_graus": 0.087890625
+    }
+   ]
+  },
+  {
+   "nome": "PID + pré-alim.",
+   "kp": 9.711966598258352,
+   "ki": 12.079715569617006,
+   "kd": 0.31344846722807296,
+   "wc_rad_s": 12.437970669898373,
+   "mf_graus": 69.99999999999999,
+   "pre_alimentacao": true,
+   "compensacao_atrito": null,
+   "referencia": false,
+   "previsto": [
+    {
+     "sentido": "ida",
+     "sobressinal_pct": 0.0,
+     "subida_s": 0.79,
+     "acomodacao_s": 1.3500000000000005,
+     "erro_graus": 0.09843603200912376
+    },
+    {
+     "sentido": "volta",
+     "sobressinal_pct": 0.0,
+     "subida_s": 0.8100000000000005,
+     "acomodacao_s": 1.38,
+     "erro_graus": -0.087890625
+    }
+   ],
+   "previsto_ajuste_livre": [
+    {
+     "sentido": "ida",
+     "sobressinal_pct": 0.0,
+     "acomodacao_s": 1.38
+    },
+    {
+     "sentido": "volta",
+     "sobressinal_pct": 0.0,
+     "acomodacao_s": 1.415
+    }
+   ],
+   "previsto_linear": [
+    {
+     "sentido": "ida",
+     "sobressinal_pct": 9.945903862797655,
+     "subida_s": 0.1200000000000001,
+     "acomodacao_s": 0.9050000000000002,
+     "erro_graus": -0.07734521799087624
+    },
+    {
+     "sentido": "volta",
+     "sobressinal_pct": 10.148852664258246,
+     "subida_s": 0.1200000000000001,
+     "acomodacao_s": 1.1150000000000002,
+     "erro_graus": 0.087890625
+    }
+   ]
+  },
+  {
+   "nome": "PI + pré-alim. (ref.)",
+   "kp": 8.649171010554353,
+   "ki": 17.929689224701725,
+   "kd": 0.0,
+   "wc_rad_s": 10.546327150994216,
+   "mf_graus": 48.37419835034521,
+   "pre_alimentacao": true,
+   "compensacao_atrito": null,
+   "referencia": true,
+   "previsto": [
+    {
+     "sentido": "ida",
+     "sobressinal_pct": 25.02909672273083,
+     "subida_s": 0.09000000000000075,
+     "acomodacao_s": 1.5549999999999997,
+     "erro_graus": -0.08485423085378585
+    },
+    {
+     "sentido": "volta",
+     "sobressinal_pct": 25.608369208270172,
+     "subida_s": 0.09500000000000064,
+     "acomodacao_s": 1.5099999999999998,
+     "erro_graus": 0.087890625
+    }
+   ],
+   "previsto_ajuste_livre": [
+    {
+     "sentido": "ida",
+     "sobressinal_pct": 19.003598085490793,
+     "acomodacao_s": 1.665
+    },
+    {
+     "sentido": "volta",
+     "sobressinal_pct": 24.10199454896016,
+     "acomodacao_s": 1.5299999999999994
+    }
+   ],
+   "previsto_linear": [
+    {
+     "sentido": "ida",
+     "sobressinal_pct": 26.535471382040843,
+     "subida_s": 0.08999999999999986,
+     "acomodacao_s": 0.7649999999999997,
+     "erro_graus": -0.02772532460378585
+    },
+    {
+     "sentido": "volta",
+     "sobressinal_pct": 27.11474386758018,
+     "subida_s": 0.09000000000000075,
+     "acomodacao_s": 0.71,
+     "erro_graus": 0.0
+    }
+   ]
+  }
+ ],
+ "regra_pid": {
+  "fator_wc_p60": 1.2,
+  "mf_graus": 70.0,
+  "razao_zero_integral": 10.0
+ },
+ "referencia": "ensaios_pid/campanha/20261207_200803_projeto_ombro/projeto.json",
+ "compensacao_atrito": null,
+ "sha256": "86e7fc5872d7d5d9d626cb497fd6e3872c6129f282259d428e3a2af41fa461a4"
+}

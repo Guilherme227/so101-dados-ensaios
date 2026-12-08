@@ -1,11 +1,13 @@
 # Dados dos ensaios: braço robótico SO-101
 
 Dados dos ensaios no braço real usados no Trabalho de Conclusão de Curso
-*Braço robótico SO-101 de baixo custo como plataforma didática: modelagem
-cinemática e controle das juntas*. O trabalho foi feito no curso de Engenharia de
+*Braço robótico SO-101 de baixo custo: identificação e controle PID das
+juntas e modelagem cinemática*. O trabalho foi feito no curso de Engenharia de
 Controle e Automação do Ifes, campus Serra, em 2026. O repositório traz só os
-ensaios que compõem as tabelas e figuras do Capítulo 4 do texto. Ensaios
-preliminares e sessões descartadas ficaram de fora.
+ensaios que compõem as tabelas e figuras do Capítulo 4 do texto, todos da
+mesma campanha, e as duas campanhas preliminares de PID que o texto cita
+(`pid/preliminares/`). As demais sessões de desenvolvimento ficaram de fora. A pasta `videos/` traz
+vídeos ilustrativos de três ensaios (ver o fim deste arquivo).
 
 A maior parte dos arquivos são séries medidas, amostra a amostra. Alguns são
 resumos derivados e vêm indicados como tal nas tabelas abaixo.
@@ -56,10 +58,11 @@ originais.
 | Arquivo | Ensaio | Seção do texto (Cap. 4) |
 |---|---|---|
 | `direta/rodada_1.csv` a `rodada_5.csv` | 6 poses comandadas por ângulo. Cada linha é a média de 10 leituras dos encoders (resumo). | Cinemática Direta |
+| `direta/ganhos_P16_I0_D32.csv`, `direta/ganhos_P16_I4_D32.csv` | As mesmas 6 poses com os ganhos originais (P = 16, I = 0) e com P = 16, I = 4, uma rodada cada. | idem (efeito da gravidade com os ganhos originais) |
 | `cubo/rodada_1_vertices.csv` a `rodada_5_vertices.csv` | 8 vértices de um cubo de 100 mm: ângulos da cinemática inversa e ponta alcançada. Cada linha é a média de 10 leituras (resumo). | Cinemática Inversa: Vértices de um Cubo de 10 cm |
 | `cubo/rodada_1_arestas.csv` a `rodada_5_arestas.csv` | Ponta ao longo de 7 das 12 arestas (o percurso que liga os 8 vértices), a 30 mm/s. `t` recomeça em cada aresta. | idem |
 | `oito/periodos_12_8_5s.csv` | Trajetória em 8 no plano x = 200 mm, com duas voltas para cada período (12, 8 e 5 s). `t` recomeça em cada período. | Análise de Movimento: Trajetória em Forma de 8 |
-| `oito/ganhos_P*_I*_D*.csv` | Mesma curva, com T = 8 s e uma volta por combinação de ganhos, todas na mesma sessão. | idem (tabela de ganhos) |
+| `oito/ganhos_P*_I*_D*.csv` | Mesma curva, com T = 8 s e uma volta por combinação de ganhos, todas na mesma sessão. Com P = 64 o braço tremeu visivelmente. | idem (tabela de ganhos) |
 
 Os erros relatados no texto são a distância entre `_alvo`/`_cmd` e `_enc`. No 8
 há dois erros. O erro de seguimento compara cada amostra com o ponto desejado
@@ -71,16 +74,17 @@ da curva desejada, amostrada em 4000 pontos.
 | Arquivo | Ensaio | Seção do texto (Cap. 4) |
 |---|---|---|
 | `gravidade_ombro.csv` | Ombro em −30°, cotovelo em 8 ângulos. Em cada ângulo, o ombro segue uma onda triangular de ±4°. Uma linha por ângulo (resumo): PWM médio subindo e descendo, carga = (subindo + descendo)/2, atrito = (subindo − descendo)/2 e torque da gravidade previsto pelo modelo dinâmico (`g_modelo_Nm`). | Acoplamento Gravitacional: Ombro × Cotovelo |
-| `inercia_base.csv` | Base nas poses compacta e esticada, controlador P com Kp = 7,87 %/°: degraus de 7° e varredura de ±5° de 0,5 a 4 Hz. `trecho` = `degrau` ou `varredura`. `t` vem do relógio do computador. | Acoplamento Inercial: Base × Pose do Braço |
-| `inercia_base.json` | Resumo do ensaio acima. Em `sobressinal_pct`, o par é média e desvio-padrão populacional (o texto usa o desvio amostral). `theta_ms` = τ + L. `J_modelo_gm2` é a inércia vista pela base no modelo, e `rotor_modelo_gm2` é a parcela do rotor refletido no modelo. | idem |
-| `pulsos_base_sessao_*.csv` | Base em malha aberta: pulsos de ±15 % de PWM por 0,3 s, nas duas poses. `posicao_passos` é a posição em passos do encoder. `trecho` = `pulso` (PWM aplicado) ou `solto` (PWM zerado); no trecho `solto`, a coluna `pwm` só repete a amplitude do pulso. | idem |
-| `pulsos_base_sessao_*.json` | Ajuste por pulso. `L` e `tau` em s, `v` = velocidade de regime em °/s, `rms` = resíduo do ajuste, `first_move` = instante do primeiro passo do encoder em s, `write_ms` e `read_dt` = tempos de escrita e de leitura no barramento. | idem |
+| `gravidade_ombro_resumo.txt` | Saída do programa no ensaio acima, com a reta ajustada. | idem |
+| `inercia_base_ensaio_1.csv`, `inercia_base_ensaio_2.csv` | Base nas poses compacta e esticada, controlador P com Kp = 7,87 %/°: degraus de 7° e varredura de ±5° de 0,5 a 4 Hz, em dois ensaios. `trecho` = `degrau` ou `varredura`. `t` vem do relógio do computador. | Acoplamento Inercial: Base × Pose do Braço |
+| `inercia_base_ensaio_*_resumo.txt` | Saída do programa em cada ensaio: inércia do modelo (`J_modelo`, com a parcela do rotor refletido), sobressinal médio (desvio-padrão populacional; o texto usa o amostral), pico de ressonância, modelo ajustado à varredura e τ + L. | idem |
+| `pulsos_base_ensaio_*.csv` | Base em malha aberta: pulsos de ±15 % de PWM por 0,3 s, nas duas poses. `posicao_passos` é a posição em passos do encoder. `trecho` = `pulso` (PWM aplicado) ou `solto` (PWM zerado); no trecho `solto`, a coluna `pwm` só repete a amplitude do pulso. | idem |
+| `pulsos_base_ensaio_*.json` | Ajuste por pulso. `L` e `tau` em s, `v` = velocidade de regime em °/s, `rms` = resíduo do ajuste, `first_move` = instante do primeiro passo do encoder em s, `write_ms` e `read_dt` = tempos de escrita e de leitura no barramento. | idem |
 
-Os pulsos foram repetidos em duas sessões, cada uma com dois arranjos e 8
-pulsos por pose:
+Foram quatro ensaios de pulsos, com 8 pulsos por pose em cada um (campo
+`mesmo_sentido` do `.json`):
 
-- **alternados:** sentido trocado a cada pulso;
-- **mesmo sentido:** 4 pulsos a +15 % seguidos de 4 a −15 %.
+- **ensaios 1 e 2, alternados:** sentido trocado a cada pulso;
+- **ensaios 3 e 4, mesmo sentido:** 4 pulsos a +15 % seguidos de 4 a −15 %.
 
 ## `pid/`: campanha de PID (identificar, projetar e registrar, verificar)
 
@@ -92,6 +96,18 @@ PID das Juntas: Projeto e Verificação.
 | `*_id_base`, `*_id_ombro` (3 de cada) | Identificação. `amostras.csv`: amostras a 200 Hz, com `trecho` = `atrito` (PI seguindo rampas, para atrito e carga) ou `varredura` (P em senoides de ±5°). Nas verificações, `trecho` = `espera` (parado antes do degrau) ou `degrau`. `pulsos.csv` (só na base): pulsos em malha aberta, com o deslocamento em passos do encoder. `identificacao.json`: parâmetros ajustados (resumo). |
 | `*_projeto_*` | Modelo médio das 3 sessões, ganhos projetados pela margem de fase e resposta prevista, registrados antes da verificação. |
 | `*_verif_*` | Degraus de verificação em blocos, com a ordem dos controladores sorteada. `amostras.csv` traz as amostras a 200 Hz e `degraus.csv` as métricas de cada degrau (resumo). |
+| `ciclo_barramento.json` | Tempo de um ciclo de leitura das seis juntas e escrita do PWM, em cinco rodadas de 1000 ciclos (média, mediana, p99, mínimo e máximo, em ms), com o braço parado. |
+
+**Campanhas preliminares (`pid/preliminares/`).** Antes da campanha relatada no texto, o mesmo
+procedimento foi executado em duas campanhas preliminares, durante o desenvolvimento do programa e da
+bancada, com as mesmas pastas e colunas:
+
+- `20261203_*`: identificação da base e do ombro, verificação da base e 1ª e 2ª iterações do ombro;
+- `20261205_*`: nova verificação da base (projeto sobre as identificações de `20261203`) e 3ª iteração
+  do ombro, com a compensação de atrito; `20261205_preliminar_atrito_ombro.txt` é o ensaio exploratório
+  da compensação.
+
+Os resultados do texto vêm só da campanha relatada (pastas `pid/base/` e `pid/ombro/`).
 
 **Colunas de `amostras.csv`.**
 
@@ -102,8 +118,8 @@ PID das Juntas: Projeto e Verificação.
   indica controlador sem pré-alimentação.
 - `saturado` vale 1 quando o esforço bateu no limite de PWM. `limitado` vale 1
   quando o esforço foi zerado pela proteção de fim de curso. A saturação ocorreu
-  só em degraus de ida sem pré-alimentação na 1ª e na 2ª iteração do ombro
-  (três do PI e um do PID), que o texto exclui das tabelas. A limitação não
+  só em dois degraus de ida do PID com pré-alimentação na 2ª iteração do
+  ombro, que o texto exclui das tabelas. A limitação não
   ocorreu nas verificações usadas no texto.
 - `atrito_comp` (só na 3ª iteração do ombro) é o termo de compensação de
   atrito somado ao esforço, em % do PWM. Ele já está incluído em `u`.
@@ -137,32 +153,27 @@ parâmetros estão em `parametros.compensacao_atrito` (identificação) e em
 
 **Pares projeto e verificação.**
 
-- **Base:** o resultado do texto é o par `20261205_111330_projeto_base` e
-  `20261205_111405_verif_base`. O par de 03/12 é a primeira verificação, que o
-  texto cita como resultado equivalente. Os dois projetos usam as mesmas três
-  sessões de identificação e os mesmos ganhos.
-- **Ombro:** `20261203_230006`/`230014` é a 1ª iteração, com PI sem e com
-  pré-alimentação da gravidade. `20261203_230607`/`230617` é a 2ª iteração: um
-  PID com margem de fase de 70°, sem e com pré-alimentação, verificado junto com
-  o PI com pré-alimentação da 1ª iteração, que serve de referência.
-  A 3ª iteração tem compensação de atrito. As sessões `20261205_170418`,
-  `170637` e `170845` identificam o ombro com a compensação ligada.
-  `20261205_171032`/`171038` é o par de projeto e verificação: um PID com
-  pré-alimentação e compensação, verificado junto com o PID com
-  pré-alimentação da 2ª iteração, que serve de referência.
-  `20261205_preliminar_atrito_ombro.txt` é o resumo do ensaio exploratório
-  que escolheu a forma e o nível da compensação, com 2 pares de degraus por
-  variante. Esse ensaio só guardou o resumo, sem as amostras.
+- **Base:** `20261207_195745_projeto_base` e `20261207_195749_verif_base`, com
+  as sessões de identificação `194836`, `195258` e `195546`.
+- **Ombro:** as sessões `20261207_200049`, `200417` e `200622` identificam o
+  ombro com a pré-alimentação da gravidade. `200803`/`200807` é a 1ª iteração,
+  com PI sem e com pré-alimentação. `200927`/`200928` é a 2ª iteração: um PID
+  com margem de fase de 70°, sem e com pré-alimentação, verificado junto com o
+  PI com pré-alimentação da 1ª iteração, que serve de referência.
+  A 3ª iteração tem compensação de atrito. As sessões `201116`, `201323` e
+  `201543` identificam o ombro com a compensação ligada. `201724`/`201728` é o
+  par de projeto e verificação: um PID com pré-alimentação e compensação,
+  verificado junto com o PID com pré-alimentação da 2ª iteração, que serve de
+  referência. `20261207_comparativo_atrito_ombro.txt` é o resumo do ensaio
+  comparativo das variantes de compensação, feito depois da verificação, com
+  o PID da 2ª iteração e 2 pares de degraus por variante. Esse ensaio só
+  guardou o resumo, sem as amostras.
 
 **Caminhos antigos dentro dos projetos.** Os campos `sessoes` e `referencia`
 dos `projeto.json` apontam para as pastas pelo caminho que elas tinham no
 computador do ensaio (`ensaios_pid/campanha/...`, às vezes com `\`). Aqui
 essas pastas estão em `pid/<junta>/`, com os mesmos nomes. Esses campos não
 foram corrigidos porque fazem parte do conteúdo assinado (ver abaixo).
-
-**Valores `NaN` nos projetos.** Os dois `projeto.json` da base contêm o literal
-`NaN`, que não é JSON padrão. Leitores estritos precisam aceitá-lo como valor
-não numérico.
 
 **Versão do software.** `commit` (e `+modificado`, quando havia alterações
 locais) identifica a versão do programa de ensaio.
@@ -196,9 +207,22 @@ O resultado deve ser igual ao campo `sha256`.
 O arquivo `SHA256SUMS` lista o hash de todos os arquivos do repositório,
 exceto o próprio `SHA256SUMS`.
 
+## `videos/`: vídeos ilustrativos
+
+Vídeos curtos, sem áudio, gravados para ilustrar três ensaios. São
+ilustrativos: não foram usados em nenhuma medição, e os números do texto
+vêm dos encoders. Nas gravações, a base foi girada para um lado, para caber
+no enquadramento; o movimento relativo é o mesmo dos ensaios.
+
+| Arquivo | Conteúdo |
+|---|---|
+| `vertices_cubo.mp4` | A ponta percorre os vértices do cubo de 100 mm. |
+| `trajetoria_oito.mp4` | A ponta percorre a trajetória em 8. |
+| `degraus_base_compacto_esticado.mp4` | Degraus de 7° na base com o controlador P, com o braço compacto e depois esticado. |
+
 ## Como citar
 
-OLIVEIRA, Guilherme Lopes de. **Braço robótico SO-101 de baixo custo como
-plataforma didática: modelagem cinemática e controle das juntas**. 2026.
+OLIVEIRA, Guilherme Lopes de. **Braço robótico SO-101 de baixo custo:
+identificação e controle PID das juntas e modelagem cinemática**. 2026.
 Trabalho de Conclusão de Curso (Engenharia de Controle e Automação) – Instituto
 Federal do Espírito Santo, Serra, 2026.

@@ -1,0 +1,188 @@
+{
+ "junta": "ombro",
+ "congelado_em": "2026-12-07 20:17:24",
+ "commit": "7f23e3b",
+ "sessoes": [
+  "ensaios_pid/campanha/20261207_201116_id_ombro\\identificacao.json",
+  "ensaios_pid/campanha/20261207_201323_id_ombro\\identificacao.json",
+  "ensaios_pid/campanha/20261207_201543_id_ombro\\identificacao.json"
+ ],
+ "estrategia_modelo": "L fixado em 20.9 ms; K e τ pela varredura",
+ "modelo": {
+  "K": {
+   "media": 1.5755360650491594,
+   "desvio": 0.0029455285558181847
+  },
+  "tau": {
+   "media": 0.0368559082568177,
+   "desvio": 0.00036959156692631693
+  },
+  "delay": {
+   "media": 0.0209,
+   "desvio": 0.0
+  },
+  "rms": {
+   "media": 0.1838994051330595,
+   "desvio": 0.0009572613821703271
+  },
+  "tau_mais_L": {
+   "media": 0.0577559082568177,
+   "desvio": 0.00036959156692631807
+  },
+  "friction": {
+   "media": 5.788069607208919,
+   "desvio": 0.18017767510922233
+  },
+  "load": {
+   "media": 2.437142115070089,
+   "desvio": 0.10847082342956685
+  }
+ },
+ "modelo_ajuste_livre": {
+  "K": {
+   "media": 2.025752270322949,
+   "desvio": 0.005050929651288636
+  },
+  "tau": {
+   "media": 0.06900577802358746,
+   "desvio": 0.0005088387475785855
+  },
+  "delay": {
+   "media": 0.0,
+   "desvio": 0.0
+  }
+ },
+ "amplitude_graus": 4.333565253043601,
+ "umax": 80.0,
+ "hold_s": 2.0,
+ "controladores": [
+  {
+   "nome": "PID + pré-alim. + atrito",
+   "kp": 7.050152808047625,
+   "ki": 7.852559750174164,
+   "kd": 0.25153402629391375,
+   "wc_rad_s": 11.138141206259537,
+   "mf_graus": 69.99999999999999,
+   "pre_alimentacao": true,
+   "compensacao_atrito": {
+    "nivel_pct": 8.0,
+    "modo": "esforco",
+    "largura": 3.0,
+    "filtro_velocidade_s": 0.02
+   },
+   "referencia": false,
+   "previsto": [
+    {
+     "sentido": "ida",
+     "sobressinal_pct": 0.0,
+     "subida_s": 0.7850000000000001,
+     "acomodacao_s": 1.2400000000000002,
+     "erro_graus": 0.1148152530436013
+    },
+    {
+     "sentido": "volta",
+     "sobressinal_pct": 0.0,
+     "subida_s": 0.8350000000000009,
+     "acomodacao_s": 1.33,
+     "erro_graus": -0.087890625
+    }
+   ],
+   "previsto_ajuste_livre": [
+    {
+     "sentido": "ida",
+     "sobressinal_pct": 0.0,
+     "acomodacao_s": 1.3200000000000003
+    },
+    {
+     "sentido": "volta",
+     "sobressinal_pct": 0.0,
+     "acomodacao_s": 1.415
+    }
+   ],
+   "previsto_linear": [
+    {
+     "sentido": "ida",
+     "sobressinal_pct": 9.519378914778468,
+     "subida_s": 0.14000000000000057,
+     "acomodacao_s": 1.17,
+     "erro_graus": -0.0873331844563987
+    },
+    {
+     "sentido": "volta",
+     "sobressinal_pct": 10.140683232849858,
+     "subida_s": 0.13500000000000068,
+     "acomodacao_s": 1.0750000000000002,
+     "erro_graus": 0.087890625
+    }
+   ]
+  },
+  {
+   "nome": "PID + pré-alim. (ref.)",
+   "kp": 9.711966598258352,
+   "ki": 12.079715569617006,
+   "kd": 0.31344846722807296,
+   "wc_rad_s": 15.277899543889259,
+   "mf_graus": 62.77603929318268,
+   "pre_alimentacao": true,
+   "compensacao_atrito": null,
+   "referencia": true,
+   "previsto": [
+    {
+     "sentido": "ida",
+     "sobressinal_pct": 0.0,
+     "subida_s": 0.79,
+     "acomodacao_s": 1.3500000000000005,
+     "erro_graus": 0.09843603200912376
+    },
+    {
+     "sentido": "volta",
+     "sobressinal_pct": 0.0,
+     "subida_s": 0.8100000000000005,
+     "acomodacao_s": 1.38,
+     "erro_graus": -0.087890625
+    }
+   ],
+   "previsto_ajuste_livre": [
+    {
+     "sentido": "ida",
+     "sobressinal_pct": 0.0,
+     "acomodacao_s": 1.38
+    },
+    {
+     "sentido": "volta",
+     "sobressinal_pct": 0.0,
+     "acomodacao_s": 1.415
+    }
+   ],
+   "previsto_linear": [
+    {
+     "sentido": "ida",
+     "sobressinal_pct": 9.945903862797655,
+     "subida_s": 0.1200000000000001,
+     "acomodacao_s": 0.9050000000000002,
+     "erro_graus": -0.07734521799087624
+    },
+    {
+     "sentido": "volta",
+     "sobressinal_pct": 10.148852664258246,
+     "subida_s": 0.1200000000000001,
+     "acomodacao_s": 1.1150000000000002,
+     "erro_graus": 0.087890625
+    }
+   ]
+  }
+ ],
+ "regra_pid": {
+  "fator_wc_p60": 1.2,
+  "mf_graus": 70.0,
+  "razao_zero_integral": 10.0
+ },
+ "referencia": "ensaios_pid/campanha/20261207_200927_projeto_ombro/projeto.json",
+ "compensacao_atrito": {
+  "nivel_pct": 8.0,
+  "modo": "esforco",
+  "largura": 3.0,
+  "filtro_velocidade_s": 0.02
+ },
+ "sha256": "edb200041a73abb40ffa6612acd8fa163509a37dc0742faf608a4d98f07e613f"
+}

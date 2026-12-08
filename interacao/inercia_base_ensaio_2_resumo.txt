@@ -1,0 +1,5 @@
+compacto: J_modelo = 30.4 g·m² (rotor 28) | sobressinal médio 9.2% (±0.4) | pico +0.39 dB | G(s) = 2.24·e^(-0.013s) / [s·(0.022s + 1)] | τ+L = 35 ms
+esticado: J_modelo = 53.9 g·m² (rotor 28) | sobressinal médio 19.0% (±1.2) | pico +2.03 dB | G(s) = 2.16·e^(-0.000s) / [s·(0.089s + 1)] | τ+L = 89 ms
+Estacionado: ombro -90°, cotovelo +86°, punho +60°.
+
+Inércia prevista: ×1.77. Medido: sobressinal 9.2% -> 19.0%, pico +0.39 -> +2.03 dB, τ+L 35 -> 89 ms, K 2.24 -> 2.16

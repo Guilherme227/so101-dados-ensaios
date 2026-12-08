@@ -1,0 +1,491 @@
+{
+ "metadados": {
+  "junta": "base",
+  "data": "2026-12-07 19:57:49",
+  "porta": "COM3",
+  "commit": "7f23e3b",
+  "python": "3.14.5",
+  "sistema": "Windows-11-10.0.26300-SP0",
+  "taxa_hz": 200.0,
+  "filtro_derivada_s": 0.01,
+  "faixa_acomodacao": 0.05,
+  "piso_faixa_graus": 0.17578125,
+  "projeto": "../20261207_195745_projeto_base/projeto.json",
+  "projeto_sha256": "15c0c99b0957f0c11d4c0d947f213449e37ca4ef533c09b4d102f0cd40970305",
+  "semente": 342362,
+  "blocos": 5,
+  "pares": 1,
+  "blocks": [
+   {
+    "bloco": 1,
+    "ordem": [
+     "PID",
+     "P (MF 45°)",
+     "P (MF 60°)",
+     "PI"
+    ],
+    "status": {
+     "1": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "2": {
+      "temperatura_c": 30,
+      "tensao_v": 5.1
+     },
+     "3": {
+      "temperatura_c": 32,
+      "tensao_v": 5.0
+     },
+     "4": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "5": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "6": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     }
+    }
+   },
+   {
+    "bloco": 2,
+    "ordem": [
+     "PID",
+     "P (MF 60°)",
+     "P (MF 45°)",
+     "PI"
+    ],
+    "status": {
+     "1": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "2": {
+      "temperatura_c": 30,
+      "tensao_v": 5.1
+     },
+     "3": {
+      "temperatura_c": 33,
+      "tensao_v": 5.1
+     },
+     "4": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "5": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "6": {
+      "temperatura_c": 29,
+      "tensao_v": 5.1
+     }
+    }
+   },
+   {
+    "bloco": 3,
+    "ordem": [
+     "P (MF 60°)",
+     "PI",
+     "P (MF 45°)",
+     "PID"
+    ],
+    "status": {
+     "1": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "2": {
+      "temperatura_c": 30,
+      "tensao_v": 5.1
+     },
+     "3": {
+      "temperatura_c": 33,
+      "tensao_v": 5.1
+     },
+     "4": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "5": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "6": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     }
+    }
+   },
+   {
+    "bloco": 4,
+    "ordem": [
+     "PID",
+     "P (MF 60°)",
+     "PI",
+     "P (MF 45°)"
+    ],
+    "status": {
+     "1": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "2": {
+      "temperatura_c": 30,
+      "tensao_v": 5.1
+     },
+     "3": {
+      "temperatura_c": 33,
+      "tensao_v": 5.2
+     },
+     "4": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "5": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "6": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     }
+    }
+   },
+   {
+    "bloco": 5,
+    "ordem": [
+     "P (MF 60°)",
+     "PID",
+     "P (MF 45°)",
+     "PI"
+    ],
+    "status": {
+     "1": {
+      "temperatura_c": 28,
+      "tensao_v": 5.2
+     },
+     "2": {
+      "temperatura_c": 30,
+      "tensao_v": 5.1
+     },
+     "3": {
+      "temperatura_c": 33,
+      "tensao_v": 5.0
+     },
+     "4": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "5": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     },
+     "6": {
+      "temperatura_c": 28,
+      "tensao_v": 5.1
+     }
+    }
+   }
+  ],
+  "pose": {
+   "1": -18.28125,
+   "2": -90.791015625,
+   "3": 89.82421875,
+   "4": 59.765625,
+   "5": -5.9765625,
+   "6": -0.17578125
+  },
+  "registradores": {
+   "eprom_00_27": "03 0a 00 09 03 01 00 00 01 e3 02 8c 0d 46 50 28 e8 03 0c 2c 2f 10 20 00 10 00 01 01 f4 01 01 2e 08 00 14 c8 50 0a c8 c8"
+  },
+  "status_fim": {
+   "1": {
+    "temperatura_c": 28,
+    "tensao_v": 5.2
+   },
+   "2": {
+    "temperatura_c": 33,
+    "tensao_v": 5.1
+   },
+   "3": {
+    "temperatura_c": 33,
+    "tensao_v": 5.1
+   },
+   "4": {
+    "temperatura_c": 28,
+    "tensao_v": 5.1
+   },
+   "5": {
+    "temperatura_c": 28,
+    "tensao_v": 5.1
+   },
+   "6": {
+    "temperatura_c": 28,
+    "tensao_v": 5.1
+   }
+  }
+ },
+ "resumo": {
+  "P (MF 60°) | ida": {
+   "n": 5,
+   "n_validos": 5,
+   "n_acomodaram": 5,
+   "sobressinal_pct": [
+    6.285174063076046,
+    0.0
+   ],
+   "subida_s": [
+    0.06883031999968807,
+    0.0022712382397237466
+   ],
+   "acomodacao_s": [
+    0.1772681599999487,
+    0.002642532619915744
+   ],
+   "erro_graus": [
+    0.010291097188738264,
+    0.0024069838952863747
+   ],
+   "integral_final_pct": [
+    0.0,
+    0.0
+   ],
+   "previsto": {
+    "sentido": "ida",
+    "sobressinal_pct": 0.0,
+    "subida_s": 0.08000000000000007,
+    "acomodacao_s": 0.1299999999999999,
+    "erro_graus": 0.09642390968873737
+   }
+  },
+  "P (MF 60°) | volta": {
+   "n": 5,
+   "n_validos": 5,
+   "n_acomodaram": 5,
+   "sobressinal_pct": [
+    8.05190712599061,
+    0.0
+   ],
+   "subida_s": [
+    0.0649771199998213,
+    0.0002769548194628045
+   ],
+   "acomodacao_s": [
+    0.18433640000002924,
+    0.002379043063793022
+   ],
+   "erro_graus": [
+    0.17314453125,
+    0.005895882362548273
+   ],
+   "integral_final_pct": [
+    0.0,
+    0.0
+   ],
+   "previsto": {
+    "sentido": "volta",
+    "sobressinal_pct": 0.0,
+    "subida_s": 0.08000000000000007,
+    "acomodacao_s": 0.1299999999999999,
+    "erro_graus": 0.0
+   }
+  },
+  "P (MF 45°) | ida": {
+   "n": 5,
+   "n_validos": 5,
+   "n_acomodaram": 5,
+   "sobressinal_pct": [
+    21.744835744978015,
+    0.8820422327683289
+   ],
+   "subida_s": [
+    0.044173600000067384,
+    0.003974469467938123
+   ],
+   "acomodacao_s": [
+    0.18033394000012776,
+    0.028329370533489513
+   ],
+   "erro_graus": [
+    0.18607234718873827,
+    0.0024069838952863747
+   ],
+   "integral_final_pct": [
+    0.0,
+    0.0
+   ],
+   "previsto": {
+    "sentido": "ida",
+    "sobressinal_pct": 22.388988315057283,
+    "subida_s": 0.04499999999999993,
+    "acomodacao_s": 0.1850000000000005,
+    "erro_graus": 0.008533284688737375
+   }
+  },
+  "P (MF 45°) | volta": {
+   "n": 5,
+   "n_validos": 5,
+   "n_acomodaram": 5,
+   "sobressinal_pct": [
+    20.934958527575585,
+    0.0
+   ],
+   "subida_s": [
+    0.04884074000001419,
+    0.002350560446778559
+   ],
+   "acomodacao_s": [
+    0.16639605999989726,
+    0.0023438411819248083
+   ],
+   "erro_graus": [
+    -0.0791015625,
+    0.10942294568544784
+   ],
+   "integral_final_pct": [
+    0.0,
+    0.0
+   ],
+   "previsto": {
+    "sentido": "volta",
+    "sobressinal_pct": 22.54533995277371,
+    "subida_s": 0.04499999999999993,
+    "acomodacao_s": 0.1850000000000005,
+    "erro_graus": 0.0
+   }
+  },
+  "PI | ida": {
+   "n": 5,
+   "n_validos": 5,
+   "n_acomodaram": 5,
+   "sobressinal_pct": [
+    24.643522310334635,
+    4.199360984178107
+   ],
+   "subida_s": [
+    0.061138660000506204,
+    0.00637281672923903
+   ],
+   "acomodacao_s": [
+    0.6122009799997613,
+    0.07318806684939348
+   ],
+   "erro_graus": [
+    0.13158015968873826,
+    0.07861176483397699
+   ],
+   "integral_final_pct": [
+    2.096135690634983,
+    1.5558614255450867
+   ],
+   "previsto": {
+    "sentido": "ida",
+    "sobressinal_pct": 27.22013259065165,
+    "subida_s": 0.0600000000000005,
+    "acomodacao_s": 0.7250000000000005,
+    "erro_graus": 0.008533284688737375
+   }
+  },
+  "PI | volta": {
+   "n": 5,
+   "n_validos": 5,
+   "n_acomodaram": 5,
+   "sobressinal_pct": [
+    20.290805957496335,
+    4.199360984178106
+   ],
+   "subida_s": [
+    0.06311256000044523,
+    0.004418665234025884
+   ],
+   "acomodacao_s": [
+    0.5702399000001606,
+    0.05299708838673211
+   ],
+   "erro_graus": [
+    -0.0861328125,
+    0.05908969797880644
+   ],
+   "integral_final_pct": [
+    -1.006971054703865,
+    1.0138838479064889
+   ],
+   "previsto": {
+    "sentido": "volta",
+    "sobressinal_pct": 25.766102803169954,
+    "subida_s": 0.0600000000000005,
+    "acomodacao_s": 0.7199999999999998,
+    "erro_graus": 0.0
+   }
+  },
+  "PID | ida": {
+   "n": 5,
+   "n_validos": 5,
+   "n_acomodaram": 5,
+   "sobressinal_pct": [
+    21.744835744978015,
+    2.694683531872485
+   ],
+   "subida_s": [
+    0.05290551999969466,
+    0.0029449440189183184
+   ],
+   "acomodacao_s": [
+    1.3054432000000815,
+    0.4209852992810485
+   ],
+   "erro_graus": [
+    -0.09693546531126174,
+    0.09627935581145498
+   ],
+   "integral_final_pct": [
+    -0.3474389888640188,
+    1.225282673762156
+   ],
+   "previsto": {
+    "sentido": "ida",
+    "sobressinal_pct": 20.778606889859162,
+    "subida_s": 0.04499999999999993,
+    "acomodacao_s": 0.6050000000000004,
+    "erro_graus": 0.008533284688737375
+   }
+  },
+  "PID | volta": {
+   "n": 5,
+   "n_validos": 5,
+   "n_acomodaram": 5,
+   "sobressinal_pct": [
+    25.1219502330907,
+    3.528168931073317
+   ],
+   "subida_s": [
+    0.050967400000081396,
+    0.0023835831662120297
+   ],
+   "acomodacao_s": [
+    1.1923218200001429,
+    0.6168193589651251
+   ],
+   "erro_graus": [
+    -0.059765625,
+    0.056414554227707386
+   ],
+   "integral_final_pct": [
+    -1.8569183411062178,
+    0.4666446422729124
+   ],
+   "previsto": {
+    "sentido": "volta",
+    "sobressinal_pct": 19.324577102377464,
+    "subida_s": 0.04999999999999982,
+    "acomodacao_s": 0.6100000000000003,
+    "erro_graus": 0.0
+   }
+  }
+ }
+}
