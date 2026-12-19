@@ -7,7 +7,8 @@ Controle e Automação do Ifes, campus Serra, em 2026. O repositório traz só o
 ensaios que compõem as tabelas e figuras do Capítulo 4 do texto, todos da
 mesma campanha, e as duas campanhas preliminares de PID que o texto cita
 (`pid/preliminares/`). As demais sessões de desenvolvimento ficaram de fora. A pasta `videos/` traz
-vídeos ilustrativos de três ensaios (ver o fim deste arquivo).
+vídeos ilustrativos de três ensaios, e o programa usado nos ensaios está
+disponível como executável para Windows (ver o fim deste arquivo).
 
 A maior parte dos arquivos são séries medidas, amostra a amostra. Alguns são
 resumos derivados e vêm indicados como tal nas tabelas abaixo.
@@ -219,6 +220,33 @@ no enquadramento; o movimento relativo é o mesmo dos ensaios.
 | `vertices_cubo.mp4` | A ponta percorre os vértices do cubo de 100 mm. |
 | `trajetoria_oito.mp4` | A ponta percorre a trajetória em 8. |
 | `degraus_base_compacto_esticado.mp4` | Degraus de 7° na base com o controlador P, com o braço compacto e depois esticado. |
+
+## Programa (executável para Windows)
+
+O programa usado nos ensaios, descrito no Capítulo 3 do texto, está
+disponível como executável para Windows na página de
+[versões publicadas](https://github.com/Guilherme227/so101-dados-ensaios/releases/latest)
+deste repositório (arquivo `SO101-PID-windows-20261219.zip`, cerca de 67 MB).
+Não é preciso ter Python instalado.
+
+1. Descompacte o `.zip` numa pasta com permissão de escrita.
+2. Abra `SO101-PID.exe`.
+3. Em **Porta**, escolha a porta serial do braço e clique em **Conectar**.
+   Na primeira vez, use **Calibrar juntas**. A calibração
+   (`calibration.json`) fica gravada ao lado do executável, e cada
+   computador guarda a do seu braço. Sem o braço, escolha **Simulador**.
+
+Os ensaios feitos pelas abas gravam os dados e as figuras em pastas ao lado
+do executável. Para conferir a instalação sem o braço, rode
+`SO101-PID.exe --selftest relatorio.json`. O relatório deve indicar
+`"ok": true`. O gêmeo digital usa OpenGL. Em computadores sem aceleração
+gráfica, o programa funciona normalmente, só sem o 3D.
+
+SHA-256 do `.zip`:
+`267f1bc8df4562029a32879a0629a328e0720087c12df92b03890f56dbf9cbf1`
+
+O executável é distribuído nas mesmas condições da licença deste
+repositório: uso livre, com citação do trabalho e sem fins comerciais.
 
 ## Como citar
 
